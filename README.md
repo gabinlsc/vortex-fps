@@ -1,4 +1,4 @@
-# Vortex — Rift Outpost
+# Vortex
 FPS multijoueur navigateur : Three.js, Rapier WASM, TypeScript, serveur autoritaire 128 Hz.
 ## Lancer une partie
 Node.js 24 recommandé.
@@ -7,11 +7,13 @@ npm ci
 npm run prisma:generate
 npm run play
 ```
-Ouvrir http://127.0.0.1:5173, choisir un pseudo, FFA ou Team Deathmatch, le pilote et l'arme, puis lancer.
+Ouvrir http://127.0.0.1:5173, choisir un pseudo, une carte, un mode, une arme et un pilote, puis « Jouer ».
 Ouvrir un second onglet pour rejoindre la même partie. Si le navigateur refuse la capture initiale de la souris, cliquer sur Reprendre.
 Le serveur de développement est limité à 127.0.0.1. Pour une publication, configurer un endpoint WSS via VITE_GAME_URL, ALLOWED_ORIGINS, TICKET_SECRET et MATCH_ID ; les tickets d'admission restent obligatoires hors développement.
 
 `RESULTS_FILE` (facultatif) : à chaque fin de manche, le serveur y ajoute une ligne JSON (mode, carte, score des équipes, joueurs classés avec éliminations, morts et assistances). Elle alimente le classement de games.glsc.fr ; les joueurs restés inactifs ne sont pas comptés.
+## Interface
+Le décor est l'arène 3D ; le menu (`index.html`, `client/style.css`) est un panneau aux couleurs du canyon, en Onest (police servie par le site, licence OFL). Trois cas d'erreur ont leur écran : adresse inconnue et 3D impossible (`lost()` dans `client/main.ts`), serveur injoignable (message sous « Jouer »).
 ## Contrôles
 | Action | Contrôle |
 |---|---|
@@ -81,9 +83,9 @@ L'API de matchmaking complète et le déploiement public restent des travaux dis
 
 ## Expedition 0.6
 
-Sélectionner **Rift Canyon** ou **Tidal Harbor**, puis FFA, TDM, Domination ou Capture du drapeau. Les cartes ont des salons et collisions séparés. **G** envoie un ping aux alliés. Pads, portails, drapeaux, zones et ravitaillements sont simulés par le serveur. Les tirs sont désormais affichés depuis les événements autoritaires.
+Sélectionner **Rift Canyon** ou **Tidal Harbor**, puis « Chacun pour soi » (FFA), « Par équipes » (TDM), « Domination » ou « Drapeau » (CTF). Les cartes ont des salons et collisions séparés. **G** envoie un ping aux alliés. Pads, portails, drapeaux, zones et ravitaillements sont simulés par le serveur. Les tirs sont désormais affichés depuis les événements autoritaires.
 
-Le volet **Exploration et entraînement hors ligne** propose visite, stand de tir, bots et parcours chronométré. Échap ouvre le menu ; le mode photo utilise ZQSD/WASD, Espace/C pour monter/descendre, Shift pour accélérer, et **P** pour exporter un PNG. Le menu permet de régler la focale, exporter une relecture ou ouvrir son JSON. Échap quitte le lecteur de relecture. Pendant la réapparition en multijoueur, les flèches changent le joueur suivi.
+Le volet **S’entraîner hors ligne** propose visite, stand de tir, bots et parcours chronométré. Échap ouvre le menu ; le mode photo utilise ZQSD/WASD, Espace/C pour monter/descendre, Shift pour accélérer, et **P** pour exporter un PNG. Le menu permet de régler la focale, exporter une relecture ou ouvrir son JSON. Échap quitte le lecteur de relecture. Pendant la réapparition en multijoueur, les flèches changent le joueur suivi.
 
 Les réglages ajoutent jour/nuit, faune et résolution adaptative. Voir [les 40 ajouts](docs/FEATURES.md), [le contrat réseau](docs/NETWORK-EXPEDITION.md) et [la provenance de la texture](docs/TEXTURE-ART.md). Cette version utilise la carte `rift-expedition-6` : publier client et serveur ensemble.
 
