@@ -18,8 +18,8 @@ function box(parent:THREE.Object3D,material:THREE.Material,x:number,y:number,z:n
 
 export function attachName(avatar:THREE.Group,name:string,team:number):void {
   const surface=document.createElement('canvas');surface.width=256;surface.height=64;
-  const ctx=surface.getContext('2d')!;ctx.fillStyle='#07131dde';ctx.fillRect(0,0,256,64);
-  ctx.fillStyle=team===1?'#74eaff':team===2?'#ffb277':'#e9f3fa';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(name,128,41);
+  const ctx=surface.getContext('2d')!;ctx.fillStyle='#12393ce6';ctx.fillRect(0,0,256,64);
+  ctx.fillStyle=team===1?'#74eaff':team===2?'#ffb277':'#e9f3fa';ctx.font='700 26px Onest, sans-serif';ctx.textAlign='center';ctx.fillText(name,128,41);
   const texture=new THREE.CanvasTexture(surface);texture.colorSpace=THREE.SRGBColorSpace;
   const label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:true,depthWrite:false}));label.position.y=1.25;label.scale.set(1.8,0.45,1);avatar.add(label);
   avatar.userData.label=label;

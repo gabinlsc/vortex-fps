@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.55 ne connaît pas Ubuntu 26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

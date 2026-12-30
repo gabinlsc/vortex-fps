@@ -1,3 +1,9 @@
+# Vortex : nouveau menu
+
+Le menu est entièrement refait, en français et sans capitales criées : pseudo, carte, quatre modes de jeu au même style, arme, pilote, puis « Jouer ». Le décor 3D, les règles, les cartes et le serveur ne changent pas.
+
+Le menu de pause ne montre plus que ce qui sert en partie. L'affichage de jeu (vie, munitions, carte, scores) est plus lisible. Une adresse inconnue, une 3D qui ne démarre pas et un serveur injoignable ont chacun leur message.
+
 # Vortex 0.6 — Expedition
 
 Les 40 propositions validées reçoivent une première implémentation jouable : nouveaux districts, passerelles et terrasses, deuxième map Harbor, texture illustrée originale, eau et biomes, variantes de lumière, ambiance sonore, entraînement hors ligne, photo et relecture.
